@@ -1,5 +1,7 @@
 # My Obsidian setup
 #publish 
+_Part of a series on [[My tech setups]]._
+
 Related to [[Obsidian callout cheatsheet]].
 
 Semi-related to [[Obsidian setup at work]] and [[Obsidian art project]].

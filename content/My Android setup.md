@@ -6,6 +6,8 @@ aliases: My phone setup
 #needswork  - finish the Todo. Honestly maybe there's too many needs work
 Opened [[2024-05-28]].
 
+_Part of a series on [[My tech setups]]._
+
 Todo: cover how it all works. Details [[2023-05-22]].
 
 Example of what it looks like, highlighting the apps I should use:

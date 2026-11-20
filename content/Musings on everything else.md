@@ -20,7 +20,7 @@ Media review
 - [[Why Chinese investors throw so much money into real estate]]
 
 Misc notes
-- [[California car names]]
+- [[California car naming convention]]
 - [[Choosing a pair of skis]] / [[Choosing a pair of ski boots]]
 - [[Black coffee]]
 - [[Mom's advice for redeye flights]]

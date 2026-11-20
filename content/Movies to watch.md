@@ -171,6 +171,9 @@ Simpsons in descending order of quality: https://www.imdb.com/list/ls076621282/
 - [ ] raising Arizona - young nick cafe
 - [ ] [After Yang](https://youtu.be/Kwp32zLc08c)
 - [ ] Tony - biopic. Tell Chris what I thought
+- [ ] The only living pickpocket in New York
+- [ ] in the mood for love
+- [ ] infernal affairs - hong kong movie, similar style to Nolan movies like the departed
 
 
 ### Trash movies to watch while multitasking

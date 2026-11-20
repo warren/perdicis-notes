@@ -40,8 +40,8 @@ Overall, this was a pricey burger that was legitimately worth it. I could have e
 ## Numerical rating and justification
 $32 burger w/ Taleggio:
 - 9/10
-- 2.75/10 unusualness due to:
-  - Taleggio (+1.5)
+- 2.25 unusualness due to:
+  - Taleggio (+1)
   - English muffin bun (+1)
   - Pickled onion (+0.25 as onions are staple but it's unusual to pickle them)
 

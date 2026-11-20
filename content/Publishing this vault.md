@@ -32,7 +32,7 @@ It'd be nice to have my thoughts leave my brain instead of gathering dust here. 
 
 
 ### Test cases
-- [[The internet game decathlon|The master decathlon]] - confirms that note aliases are working
+- [[The ultimate list of browser games|The master decathlon]] - confirms that note aliases are working
 - [[Types of financing]] - confirms that aliased links are working
 
 ### Known bugs / missing features

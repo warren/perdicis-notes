@@ -1,15 +1,13 @@
 # Musings on tech
 #publish 
-Sharded out of [[Musings]].
+Sharded out of [[Musings]]. Sorta related to [[My tech setups]].
 
 ## Written
 Longer articles
 - [[How protocol buffers work]]
 - [[Life of a DNS request]]
-- [[My tech setups]] (meta page)
-    - [[My Obsidian setup]]
-    - [[My terminal setup]]
 - [[Blameless postmortems]]
+- [[How to get blue bubbles on Android]]
 
 Bite-sized
 - [[Conway's law]]

@@ -1,6 +1,8 @@
 # My terminal setup
 #publish 
-Opened [[2024-04-12]]. Although this is mostly from September 24, 2018. Related to [[My tech setups]].
+_Part of a series on [[My tech setups]]._
+
+Opened [[2024-04-12]], but content is mostly from [[2018-09-24]].
 
 Basic setup is iTerm 2 + zsh. I also added:
 

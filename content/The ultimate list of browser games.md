@@ -1,14 +1,9 @@
 ---
 aliases: Bro vs bro games, The master decathlon, Wordles
 ---
-# The internet game decathlon
+# The ultimate list of browser games
 #publish 
-Opened [[2024-01-16]]. Related to [[Stuff I made]].
-
-## What is this
-Games, mostly internet games, which can be used to compete against your friends. Originally called "The master decathlon" because it was the method Samarth and I were going to use to determine who got the master bedroom on [[2024-01-17]].
-
-Months later, I threw a party to play these games: [[Internet Olympics rules]]
+Opened [[2024-01-16]]. Related to [[Stuff I made]] and [[The ultimate list of Wordles]].
 
 ## Games
 _(!) = personal favorites_
@@ -51,44 +46,12 @@ _(!) = personal favorites_
 - [Colorfle](https://colorfle.com) - guess the combination of colors that produces an output color
 - Word cloud association graph puzzle game hosted at the Google Games for a few years ~201X. It's referenced in [this](https://ericbai.co/making-connect-the-stars#heading-inspiration) blog post but never named. I'm not sure if it was a private game or if it was ever made public. If you know what I'm talking about, please contact me!
 
-### Wordle variants
-- [Wordle](https://www.nytimes.com/games/wordle/index.html) - The classic. 6 chances to guess a 5 letter word
-- [Dordle](https://zaratustra.itch.io/dordle)/[Quordle](https://www.quordle.com/)/[Octordle](https://octordle.com/)/[Sedecorle](https://sedecordle.com/)/[Kilordle](https://jonesnxt.github.io/kilordle/) - 2/4/8/16/1000 Wordles simultaneously!!
-- [Adoptle](https://tryhardguides.com/adoptle/) - Guess the name of the (real) dog you can adopt
-- [Angle](https://angle.wtf/) - Guess the geometric angle
-- [Boardle](https://playboardle.com/) - Guess the 5 optimal chess move
-- (!) [Costcodle](https://costcodle.com/) - Guess the price of the Costco product
-- [Cutle](https://pfiffel.com/cutle/) - Cut the shape exactly in half
-- (!) [Factle](https://factle.app/) - Rank the trivia options in the right order
-- [Globle](https://globle-game.com/game) - Guess the country based on border distance
-- [Heardle](https://www.heardle.info/) - Guess the song.
-- [Housle](https://housle.house/) - Guess the price of the house
-- (!) [Muni Routle](https://muniroutle.com) - Guess the SF Muni route based on shape
-- [Nerdle](https://nerdlegame.com/) - Guess the (pretty simple) mathematical expression
-- (!) [Redactle](https://redactle.net/) - Guess the name of the redacted Wikipedia article, where every guess reveals that word in the article
-- [Searchle](https://searchle.net/) - Guess how Google autocompletes a search
-- (!) [Semantle](https://semantle.com/) - Guess words based on word2vec similarities
-    - [Contexto](https://contexto.me/) - Same thing; different website
-- [Sudokle](https://sudokle.com/) - 4x4 Wordle
-- (!) [Tradle](https://games.oec.world/en/tradle/) - Guess the country based on its exports
-- (!) [Travle](https://travle.earth/) - Guess the path between two countries
-- [Waffle Wordle](https://wafflegame.net/) - Wordle, but up to 25 words being guessed at once in a waffle shape
-
-#### Silly Wordles
-_I debated whether to mix these in with the other Wordles, but they're kind of confusing to click on when you're expecting a real puzzle. They're funny though._
-- [Bazingle](https://bazingle.wook.wtf/) - Wordle but with 7 (glorious) letters
-- [Horsle](https://horsle.glitch.me/) - Same, but horse
-- [Letterle](https://edjefferson.com/letterle/) - Guess the individual letter
-- [Turdle](https://turdle.xyz/) - Guess the order of the jumping turtles
-- [Eldrow](https://www.simn.me/eldrow/) - Reverse Wordle. The algorithm guesses your Wordle word!
-- [Doctordle](https://doctordle.org/doctordle) - Medical Wordle. Diagnose a patient. Lowkey requires you have a medical degree to have any shot at these puzzles
-
 ### Internet games (competitively viable)
 - [Super Auto Pets](https://teamwood.itch.io/super-auto-pets) - simple turn-based battle royale you can get on phones and play with friends. Good for road trips
 - [Pokemon Showdown](https://pokemonshowdown.com/) - competitive Pokemon battle simulator. DIFFICULT
 
 ### Actual video games
-- Beat Saber - I will smoke anyone at this game
+- Beat Saber - I _will_ smoke anyone at this
 - LoL ARAM 1v1 - unfortunately requires downloading League of Legends. First to {100 creeps, tower kill, player elimination} wins
 - Smash Bros 1v1 - self explanatory. Use [competitive ruleset](https://www.ssbwiki.com/Tournament_rulesets_(SSBU)) so it's a game of skill
 - Discord golf minigame - People in the same Discord call can play this. It's fun
@@ -100,3 +63,8 @@ _I debated whether to mix these in with the other Wordles, but they're kind of c
 
 Just for fun:
 - [FromSoft word processor](https://woe-industries.itch.io/fromsoftword) - legit just a blank text word processor. 1 typo and it's game over
+
+## Lore
+This was originally called "The master decathlon" or "The internet decathlon" because it was the method Samarth and I were going to use to determine who got the master bedroom on [[2024-01-17]].
+
+In Spring 2025 I threw a party to play these games, you can steal the slides if you want to host your own: [[Internet Olympics rules]]

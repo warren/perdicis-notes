@@ -2,8 +2,11 @@
 #publish 
 
 (and want to share)
+
+TODO: Bring in the content from [[Side quests]].
+
 ## Art
-- Rune jewelry - [album](https://photos.app.goo.gl/huRkPmur9vweYCZW8) of designing and laser cutting a few iterations of a necklace/bracelet
+- Rune jewelry - [album](https://photos.app.goo.gl/huRkPmur9vweYCZW8) of designing and laser cutting a few iterations of a necklace/bracelet ... [[Rune project]] TODO write it up
 - TouchDesigner stream diffusion - [album](https://photos.app.goo.gl/QEGqWJ5BGmTwBtKs9) of setting up interactive art where two people collaborate by doodling on an iPad and prompting stable diffusion to make pretty pics together
 - Instagrams:
     - Digital painting: [@ryxlian](https://www.instagram.com/ryxlian)
@@ -13,9 +16,9 @@
 
 ## Video games
 - [MemoriesOS](https://farmtotable.itch.io/memoriesos) - point and click game about exploring a computer with colorful personalities
+- [One Minute Dungeon](https://nicholaswswift.itch.io/one-minute-dungeon) - game about speedrunning a dungeon progressively faster
 - [Perdicis puzzls](https://perdicis.com/puzzls) \[sic]
 - Word Web - semantic word association game.
-    - TODO: Link here when it's hosted
 
 ## High effort memes
 - [Quaranteen University](https://quaranteen.university) - Minecraft graduation for the class of 2020.
@@ -24,7 +27,7 @@
 - [Bathroom photography](https://docs.google.com/presentation/d/1XybcQWKNej_wY9NbZqIMpY8A866uMxLJpTQUhXJXfhQ/edit?usp=sharing) - slide deck for a very specific "hobby" of mine
 
 ## My lists
-- [[The internet game decathlon]] - fun and obscure browser games
+- [[The ultimate list of browser games]] - fun and obscure browser games
 - [[Google maps maps]] - maps of saved places
 
 ## Handy articles I wrote
@@ -33,4 +36,4 @@
     - Time capsule for how a class of 2020 grad applied to tech roles
     - Pretty outdated in the age of AI.
 - [[Stuff you the reader might like]] - general megalist of stuff I publish online and readers might find enjoyable
-
+- [[How to get blue bubbles on Android]] - what it sounds like

@@ -4,17 +4,17 @@ Opened [[2025-01-01]]. From [[Musings on tech]].
 
 I've worked on 3 separate Google SRE teams since joining in 2020. One thing I see the SRE org execute really well is blameless postmortems. In other words, a [[Technical postmortems|postmortem]] where instead of finger-pointing, there's a focused effort to improve the lapse in process that caused something to break.
 
-Google's popular SRE book has an excellent [section](https://sre.google/workbook/postmortem-culture#model-and-enforce-blameless-behavior) explaining how to write these. But IMO it skimps on explaining _why_ you should want to write them in the first place, so today I'm writing about that.
+Google's popular SRE book has an excellent [section](https://sre.google/workbook/postmortem-culture#model-and-enforce-blameless-behavior) explaining how to write these. But IMO it skimps on explaining _why_ to write them, so today I'm writing about that.
 
 ## Why you should virtually always prefer a blameless postmortem
 
 ### The obvious reasons
-It's healthier for group morale. Higher morale leads to all sorts of positive culture patterns:
+It's healthier for group morale. Higher morale leads to all sorts of positive emergent culture:
 1) People feel comfortable communicating bad news to leadership early, without fear of retaliation.
 2) Developer velocity improves, because engineers feel protected taking (healthy) risks.
 3) Everyone's happier.
 
-Plus overall it's pleasant to not point fingers. Nobody -- except perhaps sadists -- enjoys a meeting where one of their peers gets chewed out.
+Plus, it's nice to not point fingers. Nobody -- except perhaps sadists -- enjoys a meeting where one of their peers gets chewed out.
 
 ### Less obvious reasons you should want blameless postmortems
 Blameless review actually lets you review your processes with better scrutiny than had you attributed an outage to a human. 

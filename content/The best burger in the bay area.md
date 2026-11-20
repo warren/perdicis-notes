@@ -19,7 +19,7 @@ Related to [[Warren's long burgers]].
 | [[Amy's Drive Thru]]              | 6.5/10             | 5                      | $10       |
 | [[Local Kitchen & Wine Merchant]] | 8.75/10            | 1                      | $22       |
 | [[Hobee's]]                       | 4.5/10             | 1                      | $15       |
-| [[Spruce]]                        | 9/10               | 2.75                   | $32       |
+| [[Spruce]]                        | 9/10               | 2.25                   | $32       |
 | [[Kitchen Story]]                 | 7/10               | 1.25                   | $23       |
 | [[True Food Kitchen]]             | 10/10              | 1.75                   | $19.5     |
 | [[Son and Garden]]                | 2.5/10             | 5                      | $32       |
@@ -35,6 +35,7 @@ Related to [[Warren's long burgers]].
 | [[RT Bistro]]                     | 7/10               | 2                      | $30       |
 | [[Sohn]]                          | 7.5/10             | 3                      | $16       |
 | [[Brioche Cafe]]                  | 5.5/10             | 1                      | $14.5     |
+| [[Shoji]]                         | 5.75/10            | 2.5                    | $28       |
 
 ## Philosophy behind these ratings
 It's hard to rate a burger definitively "X/10" because upscale restaurants prepare their burgers so differently. You're often comparing apples to oranges.
@@ -48,8 +49,8 @@ My guidelines for for unusualness ratings:
 - Strange lack of default toppings like cheese earns somewhere between +0-0.5 unusualness.
 
 Example rating from the [[Spruce]] review:
-> 2.75/10 unusualness due to:
-> - Taleggio (+1.5)
+> 2.25/10 unusualness due to:
+> - Taleggio (+1)
 > - English muffin bun (+1)
 > - Pickled onion (+0.25 as onions are staple but it's unusual to pickle them)
 

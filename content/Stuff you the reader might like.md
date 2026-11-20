@@ -10,14 +10,15 @@ I love discussing all the topics here, so have a look around and shoot me a mess
 The page you're on now is a "meta page." It links out to other notable pages, such as...
 
 ## Pages I'm fond of
-- [[The best burger in the bay area]]
-    - [[Warren's long burgers]]
+- [[Warren's long burgers]] / [[The best burger in the bay area]]
+- [[The ultimate list of Wordles]]
 - [[Perdicis etymology]]
-- [[The cosmic computer]]
-- [[Reflections on Burning Man 2024]]
 - [[Blameless postmortems]]
 - [[Lucid dreaming 101]]
 - [[Excerpt from As We May Think]]
+- [[How to get blue bubbles on Android]]
+- [[California car naming convention]]
+- [[Reflections on Burning Man 2024]]
 
 ## Meta pages (pages of pages)
 - [[Musings]] (Meta-meta page)
@@ -29,7 +30,7 @@ The page you're on now is a "meta page." It links out to other notable pages, su
 - [[Stuff I made]]
 
 ## Misc
-- [[The internet game decathlon]]
+- [[The ultimate list of browser games]]
 - [[Event finder trifecta]]
 
 ## Just for funsies

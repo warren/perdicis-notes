@@ -7,4 +7,5 @@ Meta page.
 - [[My terminal setup]]
 - [[My Obsidian setup]]
 - [[My Android setup]]
+- [[How to get blue bubbles on Android]]
 

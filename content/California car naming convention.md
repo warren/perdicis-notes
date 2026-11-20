@@ -1,7 +1,7 @@
 ---
 aliases: California license plates
 ---
-# California car names
+# California car naming convention
 #publish 
 Opened [[2024-11-14]]. From [[Musings on everything else]].
 

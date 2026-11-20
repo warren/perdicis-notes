@@ -1,6 +1,6 @@
 # Bingsu science
 #publish
-First seriously considered this [[2023-12-22]]. Belongs in [[Project ideas]].
+First seriously considered this [[2023-12-22]]. Belongs in [[Project backlog]].
 
 Basic premise: I love the texture of bingsu. Why not make bingsu out of any freezable liquid?*
 Furthermore: what about alcohol in bingsu form? What if you opened a bar that sold it?
