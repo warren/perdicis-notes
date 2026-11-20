@@ -3,15 +3,15 @@
 _Part of a series on [[My tech setups]]._
 
 ## TL;DR
-I get iMessage on my Pixel phone by running OpenBubbles while keeping a jailbroken iPhone 7 online at home as a certificate relay server. You can also send/receive FaceTimes this way!
+I set up iMessage on my Google Pixel by running OpenBubbles while keeping a jailbroken iPhone 7 online at home as a certificate relay server. You can also send/receive FaceTimes this way!
 
 ## How it works
-The relay server never sees any messages. All it does is periodically send cryptographic proofs of being a genuine iPhone to Apple's servers every ~24h or so, allowing Apple's servers to issue an iMessage certificate tied to my phone #. My iPhone then forwards that certificate to my Android, so that my Android may receive iMessages directly from Apple. It's E2E encrypted!
+The relay server never sees any messages. All it does is periodically send cryptographic proofs of being a genuine iPhone to Apple's servers every ~24h or so, allowing Apple's servers to issue an iMessage certificate tied to my phone #. My iPhone then forwards that certificate to my Android, so that my Android may receive iMessages directly from Apple.
 
 A handy diagram:
 ![[image_fe87fa52.jpg]]
 
-NOTE: Jailbreaking your phone is optional, but it lets me run the relay server without keeping the screen unlocked 24/7. Up to you but I recommend it.
+NOTE: Jailbreaking your phone is optional, but it lets you run the relay server without keeping the screen unlocked 24/7. Up to you but I recommend it.
 
 ## What I did
 1) Buy a cheap iPhone.
