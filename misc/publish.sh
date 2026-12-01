@@ -2,8 +2,9 @@
 # Restage #publish notes from the Obsidian vault into content/, commit, and push to v4.
 # Pushing to v4 triggers .github/workflows/deploy.yml, which builds Quartz and deploys GitHub Pages.
 #
-# Usage: misc/publish.sh [--dry-run]
-#   --dry-run  restage and show what changed, but don't commit or push.
+# Usage: misc/publish.sh [--dry-run | --sync-only]
+#   --dry-run    restage and show what changed, but don't commit or push.
+#   --sync-only  just bring this clone up to date with GitHub (clean content/, fetch, rebase).
 # Vault/repo paths come from PERDICIS_VAULT_PATH / PERDICIS_REPO_PATH, else misc/paths.py.
 # Attachments come from PERDICIS_ATTACHMENTS_PATH (default: <vault>/Attachments).
 set -euo pipefail
@@ -15,6 +16,7 @@ git checkout -q v4
 # --no-fork-point: never silently drop local commits the remote doesn't have yet.
 git fetch -q origin v4
 git rebase -q --no-fork-point FETCH_HEAD
+[[ "${1:-}" == "--sync-only" ]] && exit 0
 
 # Drop all notes (not images) so unpublished notes disappear; index.md is hand-written and restored.
 find content -maxdepth 1 -name '*.md' ! -name index.md -delete
