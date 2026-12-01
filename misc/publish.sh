@@ -8,6 +8,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# Start from a clean content/ (a previous dry run or failed run may have left changes).
+git checkout -q -- content && git clean -fdq content
 git checkout -q v4
 git pull -q --rebase origin v4
 
@@ -24,8 +26,8 @@ fi
 echo "=== Changes to publish ==="
 git diff --cached --stat
 if [[ "${1:-}" == "--dry-run" ]]; then
-  git reset -q content
-  echo "(dry run: not committed)"
+  git reset -q content && git checkout -q -- content && git clean -fdq content
+  echo "(dry run: not committed; content/ restored)"
   exit 0
 fi
 git commit -q -m "Quartz sync: $(date '+%b %-d, %Y, %-I:%M %p')"
