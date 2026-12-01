@@ -1,7 +1,22 @@
-import mmap  # For checking files for the publish string without loading the whole thing into memory.
+"""Copy #publish-tagged notes (and the attachments they use) from the Obsidian vault into content/.
+
+Usage:
+  python3 misc/get_notes.py                    Copy notes + attachments into content/, prune unused attachments.
+  python3 misc/get_notes.py --list-attachments Only print the attachment filenames the #publish notes use,
+                                               one per line (lets a caller fetch just those first).
+
+Paths: misc/paths.py (see paths-TEMPLATE.py), overridden by env vars:
+  PERDICIS_VAULT_PATH        Obsidian vault root.
+  PERDICIS_REPO_PATH         This repo (default: the folder above misc/).
+  PERDICIS_ATTACHMENTS_PATH  Folder holding the attachments (default: <vault>/Attachments).
+"""
+
 import os
 import re
 import shutil  # For copying files.
+import sys
+from urllib.parse import unquote
+
 try:
     from paths import VAULT_PATH, REPO_PATH  # Private. VAULT_PATH just contains the path to my Obsidian vault root directory. REPO_PATH is the path to this repo.
 except ImportError:
@@ -11,118 +26,110 @@ VAULT_PATH = os.environ.get("PERDICIS_VAULT_PATH", VAULT_PATH)
 REPO_PATH = os.environ.get("PERDICIS_REPO_PATH", REPO_PATH or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if not VAULT_PATH:
     raise SystemExit("Set PERDICIS_VAULT_PATH or create misc/paths.py (see paths-TEMPLATE.py)")
+ATTACHMENTS_PATH = os.environ.get("PERDICIS_ATTACHMENTS_PATH", os.path.join(VAULT_PATH, "Attachments"))
 
+VAULT_EVERGREEN_PATH = os.path.join(VAULT_PATH, "Evergreen Thoughts")
+REPO_NOTES_PATH = os.path.join(REPO_PATH, "content")  # content is the Quartz directory I'll serve Evergreen Thoughts from. Nesting it further makes the URL weird.
 
-VAULT_EVERGREEN_PATH = os.fsencode(VAULT_PATH + "/Evergreen Thoughts")
-REPO_NOTES_PATH = os.fsencode(REPO_PATH + "/content")  # content is the Quartz directory I'll serve Evergreen Thoughts from. Nesting it further makes the URL weird.
+# Obsidian wikilinks, embedded or not: ![[a.png]], ![[a.png|300]], [[a.png|caption]], ![[a.pdf#page=2]].
+WIKILINK_RE = re.compile(r"!?\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]")
+# Only these count as attachments, so note names with dots ("No. 10") and template code don't.
+ATTACHMENT_EXTENSIONS = {
+    ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".bmp", ".avif", ".heic",
+    ".pdf", ".mp4", ".mov", ".webm", ".mp3", ".m4a", ".wav", ".ogg",
+}
+# Markdown images: ![alt](Attachments/a%20b.png). Web URLs are skipped.
+MD_IMAGE_RE = re.compile(r"!\[[^\]]*\]\(<?([^)>]+?)>?(?:\s+\"[^\"]*\")?\)")
+
 
 def file_contains_tag(file_path, tag):
     """Checks whether a file contains a tag.
 
     set() is fine because Obsidian markdown files always fit into memory.
-    If that ever changes, seek an mmap implementation.
     """
-
-    f = open(file_path, "r")
-    strings = set(f.read().split())  # Use split() not splitline() because Obsidian tags often have trailing whitespace
+    with open(file_path, "r") as f:
+        strings = set(f.read().split())  # Use split() not splitline() because Obsidian tags often have trailing whitespace
     return tag in strings
 
-def get_image_filenames_from_md_file(file_path):
-    """Returns a (potentially empty) list of images linked from the file.
 
-    Example output list:
-    [('Screenshot_20221213-180612~2.png', ''), ('Screenshot_20221213-182124.png', '')]
-    """
-    output = []
-    f = open(file_path, "r")
-    f_read = f.read()
-
-    images_found = re.findall(r"!\[\[(.*?)\]\](.*)\s", f_read)  # This regex matches Obsidian-style markdown image links.
-    # It returns a (potentially empty) list of images linked from the file.
-    # Example output list:
-    # [('Screenshot_20221213-180612~2.png', ''), ('Screenshot_20221213-182124.png', '')]
-
-    # We clean the list here.
-    if images_found:
-        for image_tuple in images_found:
-            output.append(image_tuple[0])
-
-    return output
+def attachment_names(file_path):
+    """Filenames of attachments (anything with a non-.md extension) a note links to or embeds."""
+    with open(file_path, "r") as f:
+        text = f.read()
+    names = []
+    for target in WIKILINK_RE.findall(text):
+        name = os.path.basename(target.strip())
+        if os.path.splitext(name)[1].lower() in ATTACHMENT_EXTENSIONS:
+            names.append(name)
+    for target in MD_IMAGE_RE.findall(text):
+        if re.match(r"[a-z]+://", target):
+            continue
+        names.append(os.path.basename(unquote(target.strip())))
+    return names
 
 
+def notes_to_publish():
+    """Vault notes tagged #publish and not #nopublish, as (filename, full path)."""
+    out = []
+    for filename in sorted(os.listdir(VAULT_EVERGREEN_PATH)):
+        full_path = os.path.join(VAULT_EVERGREEN_PATH, filename)
+        if filename.endswith(".md") and file_contains_tag(full_path, "#publish") and not file_contains_tag(full_path, "#nopublish"):
+            out.append((filename, full_path))
+    return out
 
 
-files_scanned, count_publish, count_nopublish = 0, 0, 0
-
-for file_path in os.listdir(VAULT_EVERGREEN_PATH):
-    filename = os.fsdecode(file_path)
-    full_path = os.path.join(VAULT_EVERGREEN_PATH, file_path)
-    
-    if filename.endswith(".md"):  # Filters out .DS_Store etc.
-        files_scanned += 1
-        if file_contains_tag(full_path, "#publish"):
-            count_publish += 1
-            print("PUBLISH", filename)
-            shutil.copy2(full_path, REPO_NOTES_PATH)
-        else:
-            count_nopublish += 1
-            print("SKIPPED", filename)
+def list_attachments():
+    needed = sorted({name for _, path in notes_to_publish() for name in attachment_names(path)}, key=str.lower)
+    for name in needed:
+        print(name)
 
 
-print("===========")
-print("Finished!")
-print("- files_scanned:", files_scanned)
-print("- count_publish:", count_publish)
-print("- count_nopublish:", count_nopublish)
+def copy_notes():
+    files_scanned, count_publish = 0, 0
+    to_publish = notes_to_publish()
+    for filename, full_path in to_publish:
+        print("PUBLISH", filename)
+        shutil.copy2(full_path, REPO_NOTES_PATH)
+    files_scanned = sum(1 for f in os.listdir(VAULT_EVERGREEN_PATH) if f.endswith(".md"))
+    count_publish = len(to_publish)
 
-# Next, do another pass for safety that deletes any files that have nopublish or maybepublish in them.
-files_scanned, count_left_alone, count_removed = 0, 0, 0
-
-for file_path in os.listdir(REPO_NOTES_PATH):
-    filename = os.fsdecode(file_path)
-    full_path = os.path.join(REPO_NOTES_PATH, file_path)
-    
-    if filename.endswith(".md"):  # Filters out .DS_Store etc.
-        files_scanned += 1
-        if file_contains_tag(full_path, "#nopublish"):
-        	# TODO: Make this also do #maybepublish
-            count_removed += 1
-            print("REMOVED", filename)
-            os.remove(full_path)
-        else:
-            count_left_alone += 1
-            # Usually they are left alone so no need to write them all
-            # print("LEFT AL", filename)
-
-print("===========")
-print("Finished!")
-print("- files_scanned:", files_scanned)
-print("- count_removed:", count_removed)
-print("- count_left_alone:", count_left_alone)
+    print("===========")
+    print("Finished!")
+    print("- files_scanned:", files_scanned)
+    print("- count_publish:", count_publish)
+    print("- count_nopublish:", files_scanned - count_publish)
 
 
-# now, time to get the images.
+def copy_attachments():
+    """Copy every attachment the notes in content/ use; prune ones no note uses anymore."""
+    needed = {}  # lowercase name -> name as written in the note
+    for filename in os.listdir(REPO_NOTES_PATH):
+        if filename.endswith(".md"):
+            for name in attachment_names(os.path.join(REPO_NOTES_PATH, filename)):
+                needed.setdefault(name.lower(), name)
+
+    # Match case-insensitively: macOS doesn't care about case, but Drive and the web do.
+    available = {f.lower(): f for f in os.listdir(ATTACHMENTS_PATH)} if os.path.isdir(ATTACHMENTS_PATH) else {}
+    in_content = {f.lower(): f for f in os.listdir(REPO_NOTES_PATH) if not f.endswith(".md")}
+
+    for key, name in sorted(needed.items()):
+        if key in available:
+            src = os.path.join(ATTACHMENTS_PATH, available[key])
+            dst = os.path.join(REPO_NOTES_PATH, in_content.get(key, available[key]))
+            shutil.copy2(src, dst)
+        elif key not in in_content:
+            print("MISSING IMAGE", name)
+        # else: not in the attachments folder, but already published. Keep the existing copy.
+
+    for key, filename in sorted(in_content.items()):
+        if key not in needed and not filename.startswith("."):
+            print("REMOVED UNUSED", filename)
+            os.remove(os.path.join(REPO_NOTES_PATH, filename))
 
 
-
-######
-image_filenames = []  # this is just the string. It fits in memory
-files_copied = 0
-
-for file_path in os.listdir(REPO_NOTES_PATH):
-    filename = os.fsdecode(file_path)
-    full_path = os.path.join(REPO_NOTES_PATH, file_path)
-
-    if filename.endswith(".md"):  # Filters out .DS_Store etc.
-        image_filenames += get_image_filenames_from_md_file(full_path)
-
-for image_filename in image_filenames:
-    image_path = os.fsencode(VAULT_PATH + "/Attachments/" + image_filename)
-    if os.path.exists(image_path):
-        shutil.copy2(image_path, REPO_NOTES_PATH)
-    elif os.path.exists(os.path.join(REPO_NOTES_PATH, os.fsencode(image_filename))):
-        pass  # Not in the vault on this machine, but already published. Keep the existing copy.
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--list-attachments"]:
+        list_attachments()
     else:
-        print("MISSING IMAGE", image_filename)
-
-
+        copy_notes()
+        copy_attachments()

@@ -5,6 +5,7 @@
 # Usage: misc/publish.sh [--dry-run]
 #   --dry-run  restage and show what changed, but don't commit or push.
 # Vault/repo paths come from PERDICIS_VAULT_PATH / PERDICIS_REPO_PATH, else misc/paths.py.
+# Attachments come from PERDICIS_ATTACHMENTS_PATH (default: <vault>/Attachments).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -23,11 +24,12 @@ git checkout -q -- content/index.md
 git add -A content
 if git diff --cached --quiet; then
   changed=0
-  echo "No note changes since the last commit."
+  echo "No changes since the last commit."
 else
   changed=1
   echo "=== Changes to publish ==="
-  git diff --cached --stat
+  git -c core.quotePath=false diff --cached --name-status --no-renames -- content |
+    awk -F'\t' '{ sub(/^content\//, "", $2); l = ($1=="A") ? "new:    " : ($1=="D") ? "removed:" : "edited: "; print "  " l " " $2 }'
 fi
 if [[ "${1:-}" == "--dry-run" ]]; then
   git reset -q content && git checkout -q -- content && git clean -fdq content
