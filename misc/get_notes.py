@@ -2,7 +2,15 @@ import mmap  # For checking files for the publish string without loading the who
 import os
 import re
 import shutil  # For copying files.
-from paths import VAULT_PATH, REPO_PATH  # Private. VAULT_PATH just contains the path to my Obsidian vault root directory. REPO_PATH is the path to this repo.
+try:
+    from paths import VAULT_PATH, REPO_PATH  # Private. VAULT_PATH just contains the path to my Obsidian vault root directory. REPO_PATH is the path to this repo.
+except ImportError:
+    VAULT_PATH, REPO_PATH = None, None
+# Env vars win, so agents/containers (e.g. Hermes) can point at their own mounts without a paths.py.
+VAULT_PATH = os.environ.get("PERDICIS_VAULT_PATH", VAULT_PATH)
+REPO_PATH = os.environ.get("PERDICIS_REPO_PATH", REPO_PATH or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if not VAULT_PATH:
+    raise SystemExit("Set PERDICIS_VAULT_PATH or create misc/paths.py (see paths-TEMPLATE.py)")
 
 
 VAULT_EVERGREEN_PATH = os.fsencode(VAULT_PATH + "/Evergreen Thoughts")
@@ -29,7 +37,7 @@ def get_image_filenames_from_md_file(file_path):
     f = open(file_path, "r")
     f_read = f.read()
 
-    images_found = re.findall("!\[\[(.*?)\]\](.*)\s", f_read)  # This regex matches Obsidian-style markdown image links.
+    images_found = re.findall(r"!\[\[(.*?)\]\](.*)\s", f_read)  # This regex matches Obsidian-style markdown image links.
     # It returns a (potentially empty) list of images linked from the file.
     # Example output list:
     # [('Screenshot_20221213-180612~2.png', ''), ('Screenshot_20221213-182124.png', '')]
@@ -110,7 +118,11 @@ for file_path in os.listdir(REPO_NOTES_PATH):
 
 for image_filename in image_filenames:
     image_path = os.fsencode(VAULT_PATH + "/Attachments/" + image_filename)
-    print(image_path)
-    shutil.copy2(image_path, REPO_NOTES_PATH)
+    if os.path.exists(image_path):
+        shutil.copy2(image_path, REPO_NOTES_PATH)
+    elif os.path.exists(os.path.join(REPO_NOTES_PATH, os.fsencode(image_filename))):
+        pass  # Not in the vault on this machine, but already published. Keep the existing copy.
+    else:
+        print("MISSING IMAGE", image_filename)
 
 
