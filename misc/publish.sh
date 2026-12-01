@@ -11,7 +11,9 @@ cd "$(dirname "$0")/.."
 # Start from a clean content/ (a previous dry run or failed run may have left changes).
 git checkout -q -- content && git clean -fdq content
 git checkout -q v4
-git pull -q --rebase origin v4
+# --no-fork-point: never silently drop local commits the remote doesn't have yet.
+git fetch -q origin v4
+git rebase -q --no-fork-point FETCH_HEAD
 
 # Drop all notes (not images) so unpublished notes disappear; index.md is hand-written and restored.
 find content -maxdepth 1 -name '*.md' ! -name index.md -delete
