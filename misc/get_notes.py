@@ -6,7 +6,7 @@ try:
     from paths import VAULT_PATH, REPO_PATH  # Private. VAULT_PATH just contains the path to my Obsidian vault root directory. REPO_PATH is the path to this repo.
 except ImportError:
     VAULT_PATH, REPO_PATH = None, None
-# Env vars win, so agents/containers (e.g. Hermes) can point at their own mounts without a paths.py.
+# Env vars win over paths.py, so the script can run without one (e.g. from a fresh clone).
 VAULT_PATH = os.environ.get("PERDICIS_VAULT_PATH", VAULT_PATH)
 REPO_PATH = os.environ.get("PERDICIS_REPO_PATH", REPO_PATH or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if not VAULT_PATH:
