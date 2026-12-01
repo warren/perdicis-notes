@@ -36,6 +36,7 @@ Related to [[Warren's long burgers]].
 | [[Sohn]]                          | 7.5/10             | 3                      | $16       |
 | [[Brioche Cafe]]                  | 5.5/10             | 1                      | $14.5     |
 | [[Shoji]]                         | 5.75/10            | 2.5                    | $28       |
+| [[Tartine Manufactory]]           | 5/10               | 1.25                   | $18.5     |
 
 ## Philosophy behind these ratings
 It's hard to rate a burger definitively "X/10" because upscale restaurants prepare their burgers so differently. You're often comparing apples to oranges.

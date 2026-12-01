@@ -24,6 +24,8 @@ To organize:
 - [[Excerpt from The Dead]]
 - [[Modern art exists because of financial loopholes]] - the quote here about modernism
 - [[Excerpt from As We May Think]]
+- A quote attributed to 8th World Chess Champion Mikhail Tal:
+    - "You must take your opponent into a deep, dark forest where 2+2=5, and the path leading out is only wide enough for one."
 
 ### Poetry
 - [Sonnet 19](https://www.poetryfoundation.org/poems/45088/sonnet-19-devouring-time-blunt-thou-the-lions-paws) - Shakespeare

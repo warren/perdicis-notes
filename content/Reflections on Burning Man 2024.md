@@ -17,16 +17,16 @@ Brief table of contents:
 
 ## What is BM?
 ### Elephants in the room
-For many, Burning Man does involve hedonism. All week long are nonstop parties that _will_ keep you awake if you don't sleep with earplugs. There is widespread substance use, [crazy outfits](https://www.google.com/search?q=burning+man+outfits), [nudity](https://media.tenor.com/wy2zHeWyf2gAAAAe/side-eye-dog-suspicious-look.png), open bars, orgies... if you can imagine it and it's fun, it's probably at the burn, and when all 80,000 attendees pay a ticket fee of nearly $600 to attend it's actually somewhat fair that the media pokes fun at burners.
+For many, Burning Man does involve hedonism. All week long are nonstop parties that _will_ keep you awake if you don't sleep with earplugs. There is widespread substance use, [crazy outfits](https://www.google.com/search?q=burning+man+outfits), [nudity](https://media.tenor.com/wy2zHeWyf2gAAAAe/side-eye-dog-suspicious-look.png), open bars, orgies... if you can imagine it and it's fun, it's probably at the burn, so when all 80,000 attendees pay $600 to attend it's easy to tell why the media picks on burners (they're weird rich people! They can take it!).
 
 ![[2hunjqendum91.jpg]]
 _The insane line to get in typically gets bashed first (not my pic)_
 
-However in doing so, news outlets miss the more substantive, interesting, and frankly representative things worth knowing about Burning Man.
+But buried far away from hawkish, sensationalist reporting lie the more representative traits of Burning Man.
 
 ### The more interesting elephants
-During my brief residence in Black Rock City (the name given to the temporary city erected around the Man in Black Rock Desert), I visited among other things:
-- A movie theatre.
+During my 10-day residence in Black Rock City (the name given to the temporary city erected around the Man in Black Rock Desert), I visited:
+- A movie theater.
 - A fully functional postal system.
 - A jewelry store, offering hundreds of bracelets, necklaces, earrings for free.
 - A bagel deli, complete with vegan and vegetarian options, coffee, and tea.
@@ -38,13 +38,14 @@ During my brief residence in Black Rock City (the name given to the temporary ci
 - A pancake house powered by solar power.
 - A matcha latte cafe.
 - A mathematics-themed camp that serves pi(e) every day at 3:14pm.
+- Among other things.
 
 ### A better definition of Burning Man
 Given that wholesome content like the above comprises the majority of activity at Burning Man, a more accurate catch-all definition is more like the following, how my camp lead described it:
 
 > "Burning Man is a **potluck** where you can bring literally anything."
 
-I like this framing. Some people bring loads of alcohol, period-defying fashion, etc. to the potluck; others bring food, workshops, spiritual experiences, etc ... all of it is cool, and it's always offered for free. Even those who attend just for the partying are here bringing their genuine self to those parties and contributing positive energy. Which is lovely. Virtually everywhere in Black Rock City has a welcoming atmosphere because everyone has something nice to offer you: personal trinkets, camp amenities, or just a good vibe. Unsurprisingly, the default greeting here is a hug (given with consent), not a handshake.
+I like this framing. Some people bring loads of alcohol, period-defying fashion, etc. to the potluck; others bring food, workshops, spiritual experiences, ... generally just cool stuff, always offered for free. Even those who attend just to party are arguably bringing their genuine, party-loving self to the potluck and contributing positive energy. Which is lovely. Virtually everywhere in Black Rock City has a welcoming atmosphere because everyone has something nice to offer you: personal trinkets, camp amenities, or just a good vibe. Unsurprisingly, the default greeting here is a hug (given with consent), not a handshake.
 
 ## Stuff I did day to day
 What does one do at this potluck? Burn a man? Yes but only on Saturday.

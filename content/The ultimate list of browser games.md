@@ -1,5 +1,5 @@
 ---
-aliases: Bro vs bro games, The master decathlon, Wordles
+aliases: Bro vs bro games, The master decathlon, The ultimate list of internet games, Wordles
 ---
 # The ultimate list of browser games
 #publish 
@@ -44,6 +44,8 @@ _(!) = personal favorites_
 - https://raddle.quest - solve quiz-style questions vertically down and up a "ladder" of questions, and each answer provides the starting point for the next question
 - https://neal.fun/password-game - game about creating a password that fits wacky criteria
 - [Colorfle](https://colorfle.com) - guess the combination of colors that produces an output color
+- [Krillion](https://krillion.io/) - 7 easy questions where you're scored on how niche your answer is
+- (!) [Cinenerdle Battle](https://www.cinenerdle.app/battle) - a 1v1 duel where you outlast your opponent by naming movie associations
 - Word cloud association graph puzzle game hosted at the Google Games for a few years ~201X. It's referenced in [this](https://ericbai.co/making-connect-the-stars#heading-inspiration) blog post but never named. I'm not sure if it was a private game or if it was ever made public. If you know what I'm talking about, please contact me!
 
 ### Internet games (competitively viable)
