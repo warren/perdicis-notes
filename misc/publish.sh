@@ -22,16 +22,24 @@ git checkout -q -- content/index.md
 
 git add -A content
 if git diff --cached --quiet; then
-  echo "Nothing changed; site is already up to date."
-  exit 0
+  changed=0
+  echo "No note changes since the last commit."
+else
+  changed=1
+  echo "=== Changes to publish ==="
+  git diff --cached --stat
 fi
-echo "=== Changes to publish ==="
-git diff --cached --stat
 if [[ "${1:-}" == "--dry-run" ]]; then
   git reset -q content && git checkout -q -- content && git clean -fdq content
-  echo "(dry run: not committed; content/ restored)"
+  unpushed=$(git rev-list --count FETCH_HEAD..HEAD)
+  [[ $unpushed -gt 0 ]] && echo "$unpushed earlier commit(s) not on GitHub yet; publishing would push them too."
+  echo "(dry run: nothing committed or pushed)"
   exit 0
 fi
-git commit -q -m "Quartz sync: $(date '+%b %-d, %Y, %-I:%M %p')"
-git push origin v4
-echo "Pushed. Deploy: https://github.com/warren/perdicis-notes/actions"
+[[ $changed -eq 1 ]] && git commit -q -m "Quartz sync: $(date '+%b %-d, %Y, %-I:%M %p')"
+if [[ $(git rev-list --count FETCH_HEAD..HEAD) -eq 0 ]]; then
+  echo "Site is already up to date."
+  exit 0
+fi
+git push -q origin v4
+echo "Pushed to v4. Deploy: https://github.com/warren/perdicis-notes/actions"
