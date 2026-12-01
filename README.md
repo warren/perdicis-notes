@@ -9,7 +9,7 @@ Against Quartz's recommended setup, I do all my note-taking outside of this repo
 My workflow looks like this:
 
 1) I write in my Obsidian vault like normal. If there's a note I want to publish, I tag it with `#publish` (every article you see here has that tag somewhere).
-2) When it's time to publish, I run `rm content/*` , `python3 misc/get_notes.py` , and then `git restore content/index.md`. Then `npx quartz sync`. There's a simple shell script to do this called `restage.sh`
+2) When it's time to publish, run `misc/publish.sh` (or `misc/publish.sh --dry-run` to preview). It deletes the notes in `content/` (images and `index.md` are kept), re-copies every `#publish` note from the vault via `misc/get_notes.py`, commits, and pushes to `v4`. The push triggers the GitHub Pages deploy workflow. Vault/repo paths come from `misc/paths.py` or the `PERDICIS_VAULT_PATH` / `PERDICIS_REPO_PATH` env vars.
 3) Goto 1
 
 Refreshingly simple!
