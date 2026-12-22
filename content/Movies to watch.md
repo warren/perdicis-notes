@@ -175,6 +175,9 @@ Simpsons in descending order of quality: https://www.imdb.com/list/ls076621282/
 - [ ] The only living pickpocket in New York
 - [ ] in the mood for love
 - [ ] infernal affairs - hong kong movie, similar style to Nolan movies like the departed
+- [x] minority report
+- [ ] top secret with val kilmer
+- [ ] https://www.thehistoryofconcrete.com/
 
 
 ### Trash movies to watch while multitasking
@@ -193,4 +196,4 @@ Simpsons in descending order of quality: https://www.imdb.com/list/ls076621282/
 - wonder man
 - Barry (show)
 - Buddy (horror Barney 2026)
-- 
+- spider man brand new day

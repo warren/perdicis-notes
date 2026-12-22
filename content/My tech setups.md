@@ -8,4 +8,6 @@ Meta page.
 - [[My Obsidian setup]]
 - [[My Android setup]]
 - [[How to get blue bubbles on Android]]
+- [[How to get Find My Friends on Android]]
+
 

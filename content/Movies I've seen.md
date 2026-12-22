@@ -152,6 +152,7 @@ _I feel short films are rather formulaic but shrug_
 - Mickey 17
 - [[Three Billboards Outside Ebbing Missouri]]
     - The most Cohen Bros film I've seen that isn't actually a Cohen Bros film
+- Ray Gunn
 
 
 ## Movies I've seen _and strongly recommend_
