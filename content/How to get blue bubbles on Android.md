@@ -15,8 +15,9 @@ NOTE: Jailbreaking your phone is optional, but it lets you run the relay server 
 
 ## Steps
 1) Buy a cheap iPhone.
-    - The ideal models are specifically the iPhone 6s, 6s Plus, 7, 7 Plus, or SE 1st gen 2016, because these phone models no longer receive OS updates beyond iOS 15.8, the final version of iOS that was easy to jailbreak. Buying one of those models guarantees a jailbreakable OS. Many newer iPhone models are still possible to jailbreak, but it becomes increasingly high maintenance (e.g. may require a PC wired tether if you accidentally restart the phone) depending on the OS version.
-    - They're also cheap; mine was $35 used on eBay.
+    - The ideal models are specifically the **iPhone 6s, 6s Plus, 7, 7 Plus, or SE 1st gen 2016**, because these phone models no longer receive OS updates beyond iOS 15.8, the final version of iOS that was easy to jailbreak. So buying one of those models guarantees you an OS that's easy to re-jailbreak after a power outage or accidental reboot.
+        - Many newer iPhones are still possible to jailbreak, but with higher maintenance (e.g. iOS 16.7+ requires a physical tether to a computer after a reboot). It's harder to shop for too, because on eBay, sellers won't always tell you which iOS the phone is on.
+    - These models are also cheap; mine was $35 used on eBay.
 2) Follow the steps on https://openbubbles.app/docs/pnr.html to sideload Trollstore and install ValidationRelay.
     - IMPORTANT: ValidationRelay is **broken** as of November 2026. You should install [ValidationRelay+](https://github.com/mkitchingh/ValidationRelay-plus) instead, which is a fork of the original code with a fix for Apple's October 2026 identity patch.
         - This fork is safe from malware according to my Claude Opus 5.5 on [[2026-11-19]].

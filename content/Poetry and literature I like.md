@@ -33,6 +33,9 @@ To organize:
 - [Adonais](https://www.poetryfoundation.org/poems/45112/adonais-an-elegy-on-the-death-of-john-keats) - Percy Bysshe Shelley
 - [Swan and Shadow](Attachments/Screenshot_20231224-171025.png) - John Hollander
 - [[The Epitaph of Edward, the Black Prince]]
+- [[Junk]]
+- [[The Rooftop]]
+
 
 ### Books
 - [[Trick Mirror]] (article not finished)
